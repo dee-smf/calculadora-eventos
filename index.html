@@ -32,6 +32,14 @@
         display: block;
       }
 
+      form input, form fieldset, form .btn {
+        margin-bottom: 1em;
+      }
+
+      .d-grid {
+        padding: 0;
+      }
+
       @page {
         size : A4 portrait;
       }
@@ -46,20 +54,23 @@
       </header>
       <hr>
       <section id="main"></section>
-      <footer class="footer">Criado por <a href="mailto:jefersonquadros@saojosedonorte.rs.gov.br">Jeferson Quadros</a>. v1.0.0, de 26/01/2024.</footer>
+      <footer class="footer">Criado por <a href="mailto:jeferson.quadros@saojosedonorte.rs.gov.br">Jeferson Quadros</a>. v1.0.0, de 26/01/2024.</footer>
     </main>
     <script>
       function createForm(parentEmentId, formId, mainFunctionName) {
 
       const parentElement = document.getElementById(parentElementId);
       const form = `
-          <form id="${formId}">
+          <form id="${formId}" class="grid gap-0 row-gap-3">
             <div class="row mb-3">
                 <label class="form-label"  for="protocolId">Nro. Protocolo: </label>
                 <input class="form-control" id="protocolId" name="protocolId" type="number">
 
                 <label class="form-label"  for="taxPayerId">Inscrição Municipal: </label>
                 <input class="form-control" name="taxPayerId" id="taxPayerId" type="number">
+
+              <label class="form-label"   for="area">Área</label>
+              <input class="form-control" type="number" name="area" id="area" value=0>
             </div>
             <fieldset class="row border border-light-subtle rounded-2 p-2">
               <legend class="form-label">Festa</legend>
@@ -72,11 +83,7 @@
                 <label for="iemanja">Navegantes</label>
               </div>
             </fieldset>
-            <div div="row">
-              <label class="form-label"   for="area">Área</label>
-              <input class="form-control" type="number" name="area" id="area" value=0>
-            </div>
-            <div class="row border border-light-subtle rounded-2 p-2">
+            <fieldset class="row border border-light-subtle rounded-2 p-2">
               <div class="col">
                 <input type="checkbox" name="toys" id="toys">
                 <label for="toys">Brinquedos</label>
@@ -85,11 +92,11 @@
                 <input type="checkbox" name="foods" id="foods">
                 <label for="foods">Alimentação</label>
               </div>
-            </div>
+            </fieldset>
             <div class="row">
               <label class="form-label" for="extraVendors">Ambulantes auxilares: </label>
               <input class="form-control" type="number" name="extraVendors" id="extraVendors" value=0><br>
-            <div class="d-grid gap-2">
+            <div class="d-grid">
               <input class="btn btn-primary" type="submit" id="submit" onclick="${mainFunctionName}()">
             </div>
           </form>
@@ -224,8 +231,9 @@
 
       let nav = `
       <nav id="navBar" class="row">
-        <input class="m-2 col btn btn-outline-secondary" id="back" value="Voltar" onclick="backToForm()" />
-        <input class="m-2 col btn btn-primary" id="print" value="Imprimir" onclick="toPrint()" />
+        <input class="m-2 col btn btn-warning" id="back" value="Voltar" onclick="backToForm()" />
+        <input class="m-2 col btn btn-success" id="print" value="Imprimir" onclick="toPrint()" />
+        <input class="m-2 col btn btn-primary" id="print" value="Novo cálculo" onclick="window.location.reload()" />
       </nav>
       `
       let oldView = document.getElementById(resultViewId);
@@ -255,8 +263,9 @@
         const body = document.getElementById("body");
         const nav = document.getElementById("navBar");
 
-        body.setAttribute("style", "background: none;")
-        nav.setAttribute("style", "display: none;")
+        body.setAttribute("style", "background: none;");
+        nav.setAttribute("style", "display: none;");
+        
 
         print();
 
