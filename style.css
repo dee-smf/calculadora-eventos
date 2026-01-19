@@ -1,0 +1,46 @@
+body {
+    background-image: url(https://www.saojosedonorte.rs.gov.br/images/fundo_home.jpg);
+    background-attachment: fixed;
+    background-size: 100%;
+    height:100%;
+}
+
+#wrapper {
+    max-width: 700px;
+    margin: 50px auto;
+    padding: 50px;
+}
+
+.logo {
+    width : 20%;
+    margin-right: 20px;
+}
+
+.header {
+    margin-top: 20px;
+    display : flex;
+}
+
+caption span {
+    display: block;
+}
+
+.input-row {
+    display: flex;
+}
+
+.input-row > label {
+    width: 14em;
+}
+
+form input, form fieldset, form .btn { 
+    margin-bottom: 1em;
+}
+
+.d-grid {
+    padding: 0;
+}
+
+@page {
+    size : A4 portrait;
+}
