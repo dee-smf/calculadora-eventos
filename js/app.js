@@ -1,5 +1,5 @@
-import { createForm } from './js/create-form.js';
-import { main } from './js/main.js';
+import { createForm } from './create-form.js';
+import { main } from './main.js';
 
 var parentElementId = "main";
 var formId = "inputForm";
